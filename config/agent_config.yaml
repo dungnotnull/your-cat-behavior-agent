@@ -1,0 +1,99 @@
+agent:
+  name: cat-behavior-agent
+  version: "1.0.0"
+  description: "Real-time feline vocalization analysis via ML/DL and LLM reasoning"
+  db_path: "data/cat_behavior.db"
+  brain_path: "SECOND-KNOWLEDGE-BRAIN.md"
+  svm_model_path: "models/cat_svm.pkl"
+  rf_model_path: "models/cat_rf.pkl"
+
+server:
+  host: "0.0.0.0"
+  port: 8010
+  workers: 2
+  reload: false
+
+audio:
+  default_sample_rate: 22050
+  microphone_duration: 3.0
+  max_file_size_mb: 50
+  supported_formats: [".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac"]
+
+feature_extraction:
+  n_mfcc: 40
+  use_wav2vec2: false  # Enable with USE_WAV2VEC2=true env var (requires more memory)
+  purr_band_low_hz: 20.0
+  purr_band_high_hz: 150.0
+  f0_min_hz: 50.0
+  f0_max_hz: 2000.0
+
+behavior_classification:
+  n_classes: 8
+  confidence_threshold: 0.35  # Below this → "uncertain"
+  ensemble_weights:
+    svm: 2.0
+    random_forest: 1.5
+    heuristic: 1.0
+
+safety_gates:
+  pain_urgency_threshold: 0.60         # confidence above this → urgency=high
+  territorial_urgency_threshold: 0.65   # confidence above this → urgency=high
+  distress_urgency_threshold: 0.70      # confidence above this → urgency=medium
+  always_recommend_vet_for_pain: true
+
+visual_analysis:
+  enabled: false  # requires mediapipe installation
+  min_detection_confidence: 0.5
+  max_frames_per_video: 30
+
+llm:
+  provider_priority: ["claude", "openai", "ollama"]
+  claude_model: "claude-opus-4-8"
+  openai_model: "gpt-4o"
+  ollama_model: "llama3"
+  ollama_base_url: "http://localhost:11434"
+  max_tokens: 1024
+  max_retries: 3
+  retry_delays: [1, 2, 4]
+  token_budgets:
+    interpretation: 1024
+    research_synthesis: 1200
+
+hf_models:
+  wav2vec2: "facebook/wav2vec2-base"
+  bge_large: "BAAI/bge-large-en-v1.5"
+  bge_reranker: "BAAI/bge-reranker-large"
+  bart_cnn: "facebook/bart-large-cnn"
+  whisper: "openai/whisper-base"
+  models_dir: "./models"
+  idle_unload_seconds: 600
+
+knowledge_updater:
+  schedule: "weekly"
+  cron: "0 2 * * 0"
+  arxiv_categories: ["cs.SD", "cs.CV", "cs.LG"]
+  max_results_per_query: 50
+  max_new_per_run: 20
+  recency_weight: 0.6
+  relevance_weight: 0.4
+
+memory:
+  db_path: "data/cat_behavior.db"
+  retention_days: 365
+
+quality_gates:
+  audio_rms_min: 0.001
+  audio_duration_min: 0.1
+  spectral_centroid_min: 100
+  spectral_centroid_max: 8000
+  cat_heuristic_min: 0.20   # warn if below
+  classifier_confidence_min: 0.35  # below → uncertain
+
+cross_agent:
+  shared_output_path: "../shared/CROSS-AGENT-KNOWLEDGE.md"
+  target_agents: ["dog-behavior-agent"]
+  min_keyword_matches: 2
+
+benchmark_feed:
+  endpoint_url: "http://localhost:8022/api/v1/benchmark/session"
+  timeout_seconds: 5

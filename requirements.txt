@@ -1,0 +1,46 @@
+# Cat Behavior Agent — pinned dependencies
+
+# Audio processing
+librosa==0.10.2
+soundfile==0.12.1
+sounddevice==0.4.7
+scipy==1.13.1
+
+# ML / Classification
+scikit-learn==1.5.2
+numpy==1.26.4
+
+# HuggingFace
+transformers==4.44.2
+sentence-transformers==3.1.1
+torch==2.4.1
+torchaudio==2.4.1
+
+# LLM APIs
+anthropic==0.34.2
+openai==1.46.1
+
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+python-multipart==0.0.12
+
+# CLI
+click==8.1.7
+
+# Scheduling
+APScheduler==3.10.4
+
+# Optional: vector search
+faiss-cpu==1.8.0
+
+# Optional: visual analysis (install separately if needed)
+# mediapipe==0.10.14
+# opencv-python-headless==4.10.0.84
+
+# Config
+PyYAML==6.0.2
+
+# Utilities
+Pillow==10.4.0
